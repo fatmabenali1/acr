@@ -1,0 +1,82 @@
+const vehicleRecords = [
+  {
+    id: 'b',
+    name: 'Category B',
+    subtitle: 'Manual',
+    group: 'Standard',
+    gear: 'Manual',
+    seats: 4,
+    deposit: 800,
+    image: '1120250527133344.png',
+    description: 'Practical and economical cars, that can be easily driven anywhere in Athens and are also a pleasure to drive on highways. Reliable standard cars for city usage and middle distance excursions. Offer excellent fuel saving. Vehicles of Category B (Fiat Panda or similar) will never let you down, guaranteeing a pleasant holiday in Greece. Our rates are in Euro, all inclusive and with no hidden extras.',
+    specs: {
+      Seats: '4',
+      'Air Bag': 'Yes',
+      Luggage: '220L to 250L',
+      'Fuel Type': 'Unleaded 95',
+      Doors: '5',
+      'CD Player': 'Yes',
+      ABS: 'Yes',
+      'A/C': 'Yes',
+      Gear: 'Manual',
+      'Security deposit': '€800',
+    },
+  },
+  { id: 'c', name: 'Category C', subtitle: 'Manual', group: 'Standard', gear: 'Manual', deposit: 800, image: '1020260430133845.png' },
+  { id: 'd', name: 'Category D', subtitle: 'Manual', group: 'Standard', gear: 'Manual', deposit: 800, image: '1220260428115717.png' },
+  { id: 'd1', name: 'Category D1', subtitle: 'Manual', group: 'Standard', gear: 'Manual', deposit: 800, image: '1420260428110057.png' },
+  { id: 'e', name: 'Category E', subtitle: 'Automatic', group: 'Automatic Cars', gear: 'Automatic', deposit: 800, image: '1720260430145857.png' },
+  { id: 'e1', name: 'Category E1', subtitle: 'Automatic', group: 'Automatic Cars', gear: 'Automatic', deposit: 800, image: '1820260430124118.png' },
+  { id: 'e2', name: 'Category E2', subtitle: 'Automatic', group: 'Automatic Cars', gear: 'Automatic', deposit: 800, image: '2020250408171618.png' },
+  { id: 'e3', name: 'Category E3', subtitle: 'Automatic', group: 'Automatic Cars', gear: 'Automatic', deposit: 1000, image: '2320250417123123.png' },
+  { id: 'd3', name: 'Category D3', subtitle: 'Manual', group: "SUV's", gear: 'Manual', deposit: 1000, image: '3320260430123857.png' },
+  { id: 'g', name: 'Category G', subtitle: 'Automatic', group: "SUV's", gear: 'Automatic', deposit: 1000, image: '2820260428120457.png' },
+  { id: 'g1', name: 'Category G1', subtitle: 'Automatic', group: "SUV's", gear: 'Automatic', deposit: 1200, image: '2920260428113149.png' },
+  { id: 'g2', name: 'Category G2 (7 Seats, 5+2)', subtitle: 'Automatic', group: "SUV's", gear: 'Automatic', seats: 7, deposit: 1200, image: '3120250409141407.png' },
+  { id: 'f', name: 'Category F (7 Seats)', subtitle: 'Manual', group: 'Mini Vans', gear: 'Manual', seats: 7, deposit: 1200, image: '2220250417143115.png' },
+  { id: 'f1', name: 'Category F1 (9 Seats)', subtitle: 'Manual', group: 'Mini Vans', gear: 'Manual', seats: 9, deposit: 1500, image: '2420250417141223.png' },
+  { id: 'f2', name: 'Category F2 (7 Seats)', subtitle: 'Automatic', group: 'Mini Van Automatic', gear: 'Automatic', seats: 7, deposit: 1200, image: '2620250417143031.png' },
+  { id: 'f3', name: 'Category F3 (7 Seats)', subtitle: 'Automatic', group: 'Mini Van Automatic', gear: 'Automatic', seats: 7, deposit: 1200, image: '3820250908151947.png' },
+  { id: 'f4', name: 'Category F4 (8 Seats)', subtitle: 'Automatic', group: 'Mini Van Automatic', gear: 'Automatic', seats: 8, deposit: 1500, image: '2120250417122458.png' },
+  { id: 'f5', name: 'Category F5 (9 Seats)', subtitle: 'Automatic', group: 'Mini Van Automatic', gear: 'Automatic', seats: 9, deposit: 1500, image: '2720250417135530.png' },
+  { id: 'l1', name: 'Category L1 Luxury', subtitle: 'Automatic', group: 'Luxury Cars', gear: 'Automatic', deposit: 1500, image: '3520250417140225.png' },
+  { id: 'l2', name: 'Category L2 Luxury', subtitle: 'Automatic', group: 'Luxury Cars', gear: 'Automatic', deposit: 2000, image: '3620250414134437.png' },
+  { id: 'l5', name: 'Category Diesel L5 (9 Seats)', subtitle: 'Automatic', group: 'Luxury Cars', gear: 'Automatic', seats: 9, deposit: 2000, image: '3420250417142005.png' },
+  { id: 'v', name: 'Category V Small Van', subtitle: 'Manual', group: 'Vans', gear: 'Manual', deposit: null, image: '3920261016134534.jpg' },
+  { id: 'v1', name: 'Category V1 Large Van', subtitle: 'Manual', group: 'Vans', gear: 'Manual', deposit: null, image: '4020261016135136.jpg' },
+]
+
+export const fleetGroups = [
+  'Standard',
+  'Automatic Cars',
+  'Mini Vans',
+  'Mini Van Automatic',
+  "SUV's",
+  'Luxury Cars',
+  'Vans',
+]
+
+export const fleet = vehicleRecords.map((vehicle) => ({
+  ...vehicle,
+  seats: vehicle.seats ?? null,
+  deposit: vehicle.deposit ?? null,
+  image: `https://www.athens-carrental.com/uploads/rav/vehicles/${vehicle.image}`,
+  specs: vehicle.specs ?? {
+    Gear: vehicle.gear,
+    ...(vehicle.seats ? { Seats: String(vehicle.seats) } : {}),
+    ...(vehicle.deposit ? { 'Security deposit': `€${vehicle.deposit}` } : {}),
+  },
+  description: vehicle.description
+    ?? `ACR ${vehicle.name} (${vehicle.gear}). Our rates are in Euro, all inclusive and with no hidden extras. Contact us or request a quote to confirm the available models for your dates.`,
+}))
+
+export const includedRates = [
+  'Civil liability and third party liability insurance',
+  'Full insurance C.D.W. (with relevant deductible)',
+  'Theft and fire insurance',
+  'Unlimited mileage for rentals of 3 days or more (1 and 2 day rentals are limited to 200 kilometers per day)',
+  'Free additional drivers',
+  'Free and pre-authorized permission to ferry our vehicles to all Greek islands',
+  '24 hrs road assistance',
+  'Vehicle Registration Fee (V.R.F.) and 24% VAT',
+]
