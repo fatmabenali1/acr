@@ -1,0 +1,38 @@
+export const transition = {
+  timings: {
+    close: 0.35,
+    cut: 0.3,
+    open: 0.5,
+    settle: 0.9,
+  },
+  easing: {
+    close: [0.76, 0, 0.24, 1],
+    cut: [0.76, 0, 0.24, 1],
+    open: [0.76, 0, 0.24, 1],
+    settle: [0.16, 1, 0.3, 1],
+  },
+  colors: {
+    bar: '#0a0a0b',
+    streak: '#ff5a1f',
+    title: '#ffffff',
+    subtitle: '#9ca3af',
+  },
+  streakGlow: '0 0 24px 6px rgba(255,90,31,0.6)',
+  titles: {
+    '/': 'Home',
+    '/quote': 'Request a Quote',
+    '/fleet': 'Fleet',
+    '/fleet/:id': 'Fleet',
+    '/conditions': 'Rental Conditions',
+    '/faq': 'FAQ',
+    '/locations': 'Locations',
+    '/locations/:slug': 'Locations',
+    '/payment': 'Secure Payment',
+    '/contact': 'Contact',
+    '/about': 'About Us',
+    '/reviews': 'Customer Reviews',
+    '/reviews/:platform': 'Customer Reviews',
+    '/privacy-policy': 'Privacy Policy',
+    '/cookies': 'Cookies',
+  },
+}
